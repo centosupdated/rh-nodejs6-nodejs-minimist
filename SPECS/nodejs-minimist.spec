@@ -9,7 +9,7 @@
 
 Name:           %{?scl_prefix}nodejs-minimist
 Version:        0.0.8
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Parse argument options in Node.js
 
 Group:          System Environment/Libraries
@@ -22,7 +22,7 @@ BuildArch:  noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 #BuildRequires:  %{?scl_prefix}
@@ -64,6 +64,9 @@ rm -rf %buildroot
 %doc LICENSE readme.markdown example
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.0.8-3
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Sun Feb 14 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.0.8-2
 - rebuilt
 
